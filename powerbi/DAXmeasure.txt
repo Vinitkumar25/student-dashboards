@@ -1,0 +1,30 @@
+Total Students =
+DISTINCTCOUNT(student_summary[student_id])
+
+Average Percentage =
+AVERAGE(student_summary[overall_percentage])
+
+Total Passed Students =
+CALCULATE(
+    DISTINCTCOUNT(student_summary[student_id]),
+    student_summary[overall_status] = "PASS"
+)
+
+Pass Rate =
+DIVIDE(
+    [Total Passed Students],
+    [Total Students]
+) * 100
+
+Average Attendance =
+AVERAGE(student_summary[average_attendance])
+
+Topper Percentage =
+MAX(student_summary[overall_percentage])
+
+Low Attendance Count =
+CALCULATE(
+    COUNTROWS(student_subject_results),
+    student_subject_results[attendance_status]
+        = "LOW ATTENDANCE"
+)
